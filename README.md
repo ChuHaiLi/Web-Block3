@@ -103,6 +103,7 @@ HTTP (Hypertext Transfer Protocol — giao thức truyền tải siêu văn bả
 
 | Method/URL | Vai trò |
 |---|---|
+|GET / |Chuyển hướng302 tới /students |
 |GET /students |Danh sách/tìm/lọc/phân trang HTML200 |
 |POST /students |Ba trường đầu vào; suy ngành/cấp mã/lưu;303 sau thành công |
 |GET /students/:id/delete |Trang xác nhận, không ghi |
@@ -128,6 +129,8 @@ Popup dùng HTML Popover API — cơ chế cửa sổ nổi tích hợp — vớ
 40 hồ sơ hiện có chia20/20; page vượt giới hạn về trang cuối, page sai trả400. Danh sách rỗng/không có kết quả có trạng thái riêng.
 
 PRG (Post/Redirect/Get — gửi POST, chuyển hướng, tải lại bằng GET): POST hợp lệ → lưu →303 Location /students?created=MSSV&page=TRANG → GET200. Refresh chỉ GET, không thêm trùng. Xóa cũng303→GET, refresh không xóa tiếp. View Source — xem mã nguồn — có dữ liệu ngay trong HTML response, chứng minh SSR.
+
+Thông báo thành công dựa vào query (`?created=MSSV`, `?deleted=1`) — đánh đổi có chủ ý: không cần session/cookie, và refresh sau PRG vẫn thấy thông báo. Hệ quả: ai mở lại hoặc được gửi link có query đó cũng thấy thông báo dù không vừa thao tác (`created` chỉ hiện với MSSV đang tồn tại). Muốn thông báo chỉ hiện một lần thì cần flash message bằng cookie/session.
 
 ## Cấu trúc và an toàn dữ liệu
 
@@ -158,7 +161,7 @@ Sao lưu trước nâng cấp: `data/backups/before-cohort-20261009113740363/`, 
 
 ## Kiểm chứng và giới hạn
 
-**81/81 test tự động;9/9 nhóm Chrome đạt với JavaScript tắt**, desktop1440×1000/mobile390×844 và320×640. Giữ70 kịch bản hồi quy, cập nhật expectation — điều kiện mong đợi — theo chính sách mới; thêm11 test theo khóa/migration/lịch sử/khóa mới. Mọi POST kiểm thử dùng kho tạm.40 hồ sơ thật nguyên bytes; không có hồ sơ cũ lệch khóa/ngành.
+**82/82 test tự động;9/9 nhóm Chrome đạt với JavaScript tắt**, desktop1440×1000/mobile390×844 và320×640. Giữ70 kịch bản hồi quy, cập nhật expectation — điều kiện mong đợi — theo chính sách mới; thêm11 test theo khóa/migration/lịch sử/khóa mới. Mọi POST kiểm thử dùng kho tạm.40 hồ sơ thật nguyên bytes; không có hồ sơ cũ lệch khóa/ngành.
 
 [Tests](docs/evidence/cohort/test-output.txt), [Chrome](docs/evidence/cohort/browser-results.json), [dữ liệu](docs/evidence/cohort/data-preservation.json), [server demo](docs/evidence/cohort/live-results.json). State/marker/catalog được nâng cấp có chủ đích, không phải dữ liệu sinh viên bị đổi. Artifact — tệp kết quả — trong popup/delete/final/upgrade là lịch sử.
 

@@ -37,6 +37,8 @@ function createApp({ store, logger = console }) {
   app.use(express.urlencoded({ extended: false, limit: '16kb', parameterLimit: 20 }));
   app.use('/css', express.static(path.join(__dirname, 'public/css')));
   app.use('/students', createStudentRouter(store));
+  // Trang gốc không có nội dung riêng: đưa người dùng tới danh sách thay vì trang 404.
+  app.get('/', (req, res) => res.redirect(302, '/students'));
 
   app.use((req, res) => {
     res.status(404).render('error', { status: 404, message: 'Trang bạn tìm không tồn tại.' });
