@@ -555,3 +555,12 @@ test('Thuật ngữ lớp sinh hoạt trên bảng/form/filter/xóa/lỗi; giữ
   assert.equal(await fs.readFile(filePath, 'utf8'), before);
   assert.equal(await fs.readFile(statePath, 'utf8'), counter);
 });
+
+test('GET / chuyển hướng 302 tới /students; đường dẫn lạ vẫn 404', async (t) => {
+  const { base } = await fixture(t);
+  const root = await request(base, '/');
+  assert.equal(root.status, 302);
+  assert.equal(root.headers.location, '/students');
+  const missing = await request(base, '/khong-ton-tai');
+  assert.equal(missing.status, 404);
+});
